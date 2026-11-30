@@ -190,8 +190,10 @@ Traps include 3 fields:
 - the alert/trap status;
 - a description of the alerts.
 
+The examples below use the `snmptrapd` configuration shipped with the repository (`scripts/local/snmptrapd.conf`). The `SNMP-NOTIFIER-MIB` also has to be in your MIB search path for the OIDs below to be resolved; `scripts/local/listen.sh` sets that up before starting `snmptrapd`.
+
 ```console
-$ snmptrapd -m ALL -m +SNMP-NOTIFIER-MIB -f -Of -Lo -c scripts/snmptrapd.conf
+$ snmptrapd -m ALL -m +SNMP-NOTIFIER-MIB -f -Of -Lo -c scripts/local/snmptrapd.conf
  Agent Address: 0.0.0.0
  Agent Hostname: localhost
  Date: 1 - 0 - 0 - 1 - 1 - 1970
@@ -227,7 +229,7 @@ You may add additional fields thanks to the `--trap.user-object` arguments.
 For instance, the template `{{ len .Alerts }} alerts are firing.` given in the `--trap.user-object=4=alert-count.tpl` argument will produce:
 
 ```console
-$ snmptrapd -m ALL -m +SNMP-NOTIFIER-MIB -f -Of -Lo -c scripts/snmptrapd.conf
+$ snmptrapd -m ALL -m +SNMP-NOTIFIER-MIB -f -Of -Lo -c scripts/local/snmptrapd.conf
  Agent Address: 0.0.0.0
  Agent Hostname: localhost
  Date: 1 - 0 - 0 - 1 - 1 - 1970
